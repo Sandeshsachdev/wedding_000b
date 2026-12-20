@@ -1,0 +1,1909 @@
+/* ==========================================================================
+   SHAHI MAHAL ROYAL WEDDING INVITATION — COFFEE & ANTIQUE GOLD EDITION
+   Palette: Deep Espresso (#0e0705) · Roasted Mocha (#25150e) · Caramel Bronze (#9c6a44) · Burnished Gold (#dfaf62)
+   ========================================================================== */
+
+:root {
+  --bg-void: #0e0705;
+  --bg-espresso: #170d09;
+  --bg-mocha: #25150e;
+  --bg-roast: #382015;
+  --coffee-mid: #5b3724;
+  --coffee-bronze: #9c6a44;
+  --coffee-latte: #d8ba9c;
+
+  --gold-bright: #f7dc9f;
+  --gold-rich: #dfaf62;
+  --gold-deep: #8b5b22;
+
+  --text-ivory: #fbf2e7;
+  --text-cream: #e5d2bc;
+  --text-muted: #b79c82;
+
+  --border-gold: rgba(223, 175, 98, 0.34);
+  --border-gold-strong: rgba(247, 220, 159, 0.62);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-script: "Alex Brush", cursive;
+  --font-devanagari: "Noto Serif Devanagari", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --stage-w: min(430px, 100vw);
+  --stage-h: min(860px, 93dvh);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--text-ivory);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   DESKTOP STUDIO AMBIENT BACKDROP & LEFT META RAIL
+   ========================================================================== */
+.ambient-studio-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 22% 28%, rgba(122, 74, 42, 0.24), transparent 52%),
+    radial-gradient(circle at 76% 72%, rgba(223, 175, 98, 0.14), transparent 48%),
+    linear-gradient(135deg, #0b0503 0%, #1a0f0a 52%, #0d0604 100%);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.studio-ambient-img {
+  display: none;
+}
+
+.studio-ambient-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 45%, rgba(36, 20, 12, 0.52) 0%, rgba(11, 5, 3, 0.88) 76%),
+    linear-gradient(135deg, rgba(14, 7, 5, 0.80) 0%, rgba(34, 18, 10, 0.58) 50%, rgba(10, 5, 3, 0.90) 100%);
+}
+
+@media (min-width: 960px) {
+  .studio-ambient-img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+  }
+}
+
+.studio-monogram-watermark {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-devanagari);
+  font-size: clamp(18rem, 34vw, 34rem);
+  font-weight: 700;
+  color: rgba(223, 175, 98, 0.04);
+  user-select: none;
+  transform: translateX(14%);
+}
+
+.desktop-showcase-meta {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(290px, 380px) auto;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: 20px 36px;
+  }
+
+  .desktop-showcase-meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 0;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-gold);
+    background: rgba(37, 21, 14, 0.72);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold-rich);
+    box-shadow: 0 0 10px var(--gold-rich);
+  }
+
+  .showcase-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 3vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1.08;
+    color: var(--text-ivory);
+  }
+
+  .showcase-title em {
+    font-style: italic;
+    color: var(--gold-rich);
+    font-weight: 400;
+  }
+
+  .showcase-subtitle {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--coffee-latte);
+  }
+
+  .desktop-quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .desktop-nav-pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(223, 175, 98, 0.16);
+    background: rgba(29, 17, 11, 0.55);
+    color: var(--text-cream);
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .desktop-nav-pill:hover {
+    border-color: var(--border-gold-strong);
+    background: rgba(56, 32, 21, 0.8);
+    transform: translateX(4px);
+  }
+
+  .desktop-nav-pill.active {
+    border-color: var(--gold-rich);
+    background: linear-gradient(90deg, rgba(156, 106, 68, 0.28), rgba(37, 21, 14, 0.9));
+    color: var(--gold-bright);
+  }
+
+  .pill-num {
+    font-family: var(--font-display);
+    font-size: 11px;
+    color: var(--gold-rich);
+    opacity: 0.85;
+  }
+
+  .pill-label {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .desktop-hint {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    max-width: 31ch;
+  }
+}
+
+/* ==========================================================================
+   MAIN PORTRAIT PALACE STAGE
+   ========================================================================== */
+.palace-stage {
+  position: relative;
+  z-index: 3;
+  width: 100vw;
+  height: 100dvh;
+  background: var(--bg-espresso);
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  .palace-stage {
+    width: var(--stage-w);
+    height: var(--stage-h);
+    border-radius: 28px;
+    border: 1px solid rgba(223, 175, 98, 0.34);
+    box-shadow:
+      0 28px 80px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(255, 224, 170, 0.08) inset,
+      0 0 70px rgba(156, 106, 68, 0.16);
+  }
+}
+
+.embers-canvas,
+.fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.embers-canvas {
+  z-index: 25;
+}
+
+.fireworks-canvas {
+  z-index: 26;
+}
+
+/* ==========================================================================
+   SHARED BUTTONS & CHIPS (COFFEE + ANTIQUE GOLD)
+   ========================================================================== */
+.crest-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 220, 159, 0.42);
+  background: rgba(22, 12, 8, 0.88);
+  color: var(--gold-bright);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.btn-coffee-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 234, 190, 0.72);
+  background: linear-gradient(135deg, #f3cf87 0%, #c88d42 52%, #8c5922 100%);
+  color: #1a0d07;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(223, 175, 98, 0.30);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.btn-coffee-gold:hover {
+  transform: translateY(-2px);
+}
+
+.btn-coffee-gold:active {
+  transform: scale(0.98);
+}
+
+.btn-coffee-gold.compact-btn {
+  padding: 10px 16px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.pulse-cta {
+  position: relative;
+}
+
+.pulse-cta::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(247, 220, 159, 0.72);
+  pointer-events: none;
+  opacity: 0;
+  animation: coffeeGoldPulse 2.6s ease-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes coffeeGoldPulse {
+  0% { opacity: 0.72; transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(1.07, 1.18); }
+}
+
+.btn-mocha-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 175, 98, 0.42);
+  background: rgba(37, 21, 14, 0.86);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-mocha-outline:hover {
+  border-color: var(--gold-bright);
+  background: rgba(75, 43, 28, 0.92);
+}
+
+.btn-next-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 175, 98, 0.38);
+  background: rgba(23, 13, 9, 0.86);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-next-card:hover {
+  border-color: var(--gold-bright);
+  background: rgba(56, 32, 21, 0.88);
+}
+
+/* ==========================================================================
+   STAGE 0: SHAHI MAHAL COURTYARD ROAD -> CARVED DOUBLE DOORS
+   ========================================================================== */
+.gate-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: var(--bg-void);
+  transition: opacity 0.65s ease, transform 0.7s ease;
+}
+
+.gate-overlay.is-dismissed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gate-overlay.is-gone {
+  display: none;
+}
+
+.road-pov-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.road-pov-scene.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.road-pov-scene.is-walking {
+  opacity: 0;
+  transition: opacity 0.75s ease 0.4s;
+}
+
+.road-pov-scene.is-gone {
+  display: none;
+}
+
+.road-camera-rig {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 47%;
+  transition: transform 1.25s cubic-bezier(0.25, 0.85, 0.3, 1);
+}
+
+.road-camera-rig.is-walking {
+  transform: scale(2.18) translateY(-2%);
+}
+
+.road-pov-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.road-coffee-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(14, 7, 5, 0.72) 0%, rgba(14, 7, 5, 0.14) 36%, rgba(14, 7, 5, 0.2) 60%, rgba(14, 7, 5, 0.92) 100%),
+    radial-gradient(circle at 50% 48%, rgba(223, 175, 98, 0.14), transparent 58%);
+}
+
+.road-walk-streaks {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.road-camera-rig.is-walking .road-walk-streaks {
+  opacity: 1;
+}
+
+.road-walk-streaks span {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 2px;
+  height: 90px;
+  background: linear-gradient(to bottom, transparent, rgba(247, 220, 159, 0.65), transparent);
+  transform-origin: top center;
+}
+
+.road-walk-streaks span:nth-child(1) { transform: rotate(-28deg) translateY(30px); }
+.road-walk-streaks span:nth-child(2) { transform: rotate(28deg) translateY(30px); }
+.road-walk-streaks span:nth-child(3) { transform: rotate(-14deg) translateY(50px); }
+.road-walk-streaks span:nth-child(4) { transform: rotate(14deg) translateY(50px); }
+
+.road-ui-veil {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 22px 32px;
+  text-align: center;
+}
+
+.road-top-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.road-couple-tag {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-ivory);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.road-couple-tag em {
+  color: var(--gold-rich);
+  font-style: italic;
+}
+
+.road-bottom-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 6px;
+}
+
+.road-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 4.8vw, 1.72rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-bright);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+}
+
+.road-subtitle {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text-cream);
+  max-width: 32ch;
+}
+
+/* 0B: Carved Shahi Mahal 3D Double Doors */
+.main-door-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.main-door-scene.is-visible {
+  z-index: 4;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.doors-3d-frame {
+  position: absolute;
+  inset: 0;
+  perspective: 1300px;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+.shahi-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  transform-style: preserve-3d;
+  transition: transform 1.25s cubic-bezier(0.24, 0.84, 0.34, 1);
+  overflow: hidden;
+}
+
+.shahi-leaf-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.shahi-leaf-right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.shahi-leaf-art {
+  width: 100%;
+  height: 100%;
+  background-image: url("../assets/images/shahi-mahal-doors.jpg");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+}
+
+.shahi-leaf-left .shahi-leaf-art {
+  background-position: left center;
+}
+
+.shahi-leaf-right .shahi-leaf-art {
+  background-position: right center;
+}
+
+.shahi-leaf-gold-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(247, 220, 159, 0.65), transparent);
+}
+
+.shahi-leaf-left .shahi-leaf-gold-seam { right: 0; }
+.shahi-leaf-right .shahi-leaf-gold-seam { left: 0; }
+
+.main-door-scene.is-opening .shahi-leaf-left {
+  transform: rotateY(104deg);
+}
+
+.main-door-scene.is-opening .shahi-leaf-right {
+  transform: rotateY(-104deg);
+}
+
+.door-interior-bloom {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 222, 154, 0.95) 0%, rgba(217, 152, 68, 0.55) 45%, rgba(14, 7, 5, 0.96) 90%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.85s ease 0.12s;
+}
+
+.main-door-scene.is-opening .door-interior-bloom {
+  opacity: 1;
+}
+
+.main-door-ui {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 22px 26px;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(14, 7, 5, 0.72) 0%, rgba(14, 7, 5, 0.16) 44%, rgba(14, 7, 5, 0.78) 100%);
+  transition: opacity 0.45s ease;
+}
+
+.main-door-scene.is-opening .main-door-ui {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.main-door-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.main-door-title {
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 7vw, 2.7rem);
+  font-weight: 400;
+  color: var(--gold-bright);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+.main-door-sub {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text-cream);
+  max-width: 30ch;
+}
+
+.door-open-action-wrap {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  cursor: pointer;
+}
+
+.royal-knocker-seal {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  display: grid;
+  place-items: center;
+}
+
+.knocker-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(247, 220, 159, 0.7);
+  animation: slowRotate 18s linear infinite;
+}
+
+@keyframes slowRotate {
+  to { transform: rotate(360deg); }
+}
+
+.knocker-core {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-bright);
+  background: radial-gradient(circle at 35% 30%, #4f2c1b 0%, #1d0e08 75%);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.8),
+    0 0 28px rgba(223, 175, 98, 0.35),
+    inset 0 0 18px rgba(247, 220, 159, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: transform 0.3s ease;
+}
+
+.door-open-action-wrap:hover .knocker-core {
+  transform: scale(1.06);
+}
+
+.knocker-om {
+  font-family: var(--font-devanagari);
+  font-size: 20px;
+  color: var(--gold-bright);
+  line-height: 1.05;
+}
+
+.knocker-monogram {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-ivory);
+}
+
+.knocker-core small {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--coffee-latte);
+}
+
+.door-tap-hint {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--coffee-latte);
+}
+
+/* ==========================================================================
+   DISCRETE FULL-PAGE SWIPE CARD DECK (ONE SWIPE / WHEEL = ONE FULL PAGE)
+   ========================================================================== */
+.card-deck {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  outline: none;
+}
+
+.card-deck-track {
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0%, 0);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-deck-track.is-instant {
+  transition: none;
+}
+
+.invite-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  contain: layout paint style;
+}
+
+/* ==========================================================================
+   SINGLE SHARED WEDDING FILM BACKGROUND + CARD 0 HERO OVERLAY
+   ========================================================================== */
+.palace-video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--bg-void);
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+}
+
+.palace-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  display: block;
+}
+
+.palace-video-grade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 10, 6, 0.24) 0%, rgba(156, 106, 68, 0.05) 50%, rgba(16, 8, 4, 0.30) 100%),
+    radial-gradient(circle at 50% 48%, rgba(247, 210, 138, 0.04) 0%, rgba(14, 7, 5, 0.30) 86%);
+}
+
+.palace-video-dimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(56, 30, 17, 0.72) 0%, rgba(15, 8, 5, 0.90) 78%),
+    linear-gradient(180deg, rgba(16, 8, 5, 0.80) 0%, rgba(24, 13, 8, 0.76) 55%, rgba(12, 6, 4, 0.92) 100%);
+  transition: opacity 0.45s ease;
+  will-change: opacity;
+}
+
+.palace-video-layer.is-veiled .palace-video-dimmer {
+  opacity: 1;
+}
+
+.palace-video-layer.is-finale .palace-video-dimmer {
+  opacity: 0.96;
+}
+
+.card-dance-hero {
+  background: transparent;
+}
+
+.hero-video-scrims {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dance-warm-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 206, 128, 0.05) 0%, rgba(18, 9, 6, 0.42) 82%),
+    linear-gradient(to bottom, rgba(14, 7, 5, 0.84) 0%, rgba(14, 7, 5, 0.42) 17%, rgba(14, 7, 5, 0) 32%);
+}
+
+.dance-bottom-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(13, 6, 4, 0.95) 0%,
+    rgba(22, 12, 8, 0.82) 48%,
+    rgba(22, 12, 8, 0.30) 78%,
+    rgba(22, 12, 8, 0) 100%
+  );
+}
+
+.dance-overlay-ui {
+  position: relative;
+  z-index: 6;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 18px 78px;
+}
+
+.dance-top-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dance-top-mantra {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.dance-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dance-status-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 220, 159, 0.40);
+  background: rgba(20, 10, 7, 0.86);
+  color: var(--gold-bright);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dance-replay-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 175, 98, 0.40);
+  background: rgba(25, 14, 9, 0.86);
+  color: var(--text-cream);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.dance-replay-btn:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.dance-calligraphy-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+/* Progressive write-on reveal states (compositor-only, zero blur cost) */
+.write-step {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.write-step.is-written {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ink / Gold-foil left-to-right brush write effect for names */
+.write-brush {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translateY(6px);
+  transition:
+    clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.write-brush.is-written {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: translateY(0);
+}
+
+.hero-mantra {
+  font-family: var(--font-devanagari);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.hero-mantra-tr {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coffee-latte);
+}
+
+.write-hairline {
+  width: 96px;
+  height: 1px;
+  margin: 4px 0;
+  background: linear-gradient(90deg, transparent, var(--gold-rich), transparent);
+}
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.hero-names-write {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin: 2px 0;
+}
+
+.hero-calligraphy-name {
+  font-family: var(--font-script);
+  font-size: clamp(2.85rem, 11vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.02;
+  background: linear-gradient(120deg, #fff5dc 0%, #f2c97d 45%, #d69945 75%, #fff5dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 10px;
+}
+
+.hero-weds-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+}
+
+.hero-weds-divider i {
+  width: 28px;
+  height: 1px;
+  background: rgba(223, 175, 98, 0.55);
+}
+
+.hero-weds-divider em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+}
+
+.hero-date-chip {
+  margin-top: 4px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 220, 159, 0.42);
+  background: rgba(34, 19, 13, 0.82);
+  color: var(--text-ivory);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dance-scroll-cta {
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   ARCHED CARDS (CARD 1 FAMILIES + CARDS 2-5 EVENTS)
+   Transparent outer veil lets the softly dimmed coffee-gold wedding film breathe behind every card
+   ========================================================================== */
+.card-families,
+.card-event {
+  padding: 14px 14px 80px;
+  background: transparent;
+  display: flex;
+}
+
+.mahal-arch-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 170px 170px 24px 24px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(156, 106, 68, 0.15), transparent 60%),
+    linear-gradient(170deg, rgba(40, 22, 14, 0.82) 0%, rgba(20, 11, 7, 0.88) 100%);
+  border: 1px solid rgba(223, 175, 98, 0.38);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.62),
+    inset 0 0 36px rgba(156, 106, 68, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mahal-filigree-border {
+  position: absolute;
+  inset: 7px;
+  border-radius: 164px 164px 18px 18px;
+  border: 1px solid rgba(247, 220, 159, 0.22);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card-scroll-inner {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  padding: 24px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  scrollbar-width: none;
+}
+
+.card-scroll-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.sacred-kalash-crest {
+  margin-top: 2px;
+}
+
+.royal-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-rich);
+}
+
+.card-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 4.8vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--gold-bright);
+}
+
+.sanskrit-verse {
+  font-family: var(--font-devanagari);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  line-height: 1.5;
+}
+
+.verse-translation {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text-cream);
+  max-width: 34ch;
+}
+
+.verse-ref {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--coffee-latte);
+}
+
+.coffee-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 72%;
+  margin: 2px 0;
+}
+
+.coffee-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(223, 175, 98, 0.5), transparent);
+}
+
+.coffee-divider i {
+  font-style: normal;
+  font-family: var(--font-devanagari);
+  font-size: 14px;
+  color: var(--gold-bright);
+}
+
+.invite-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 34ch;
+}
+
+.invite-line {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-cream);
+}
+
+.invite-couple-highlight {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+.families-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.family-card {
+  padding: 12px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(223, 175, 98, 0.25);
+  background: rgba(18, 9, 6, 0.58);
+  text-align: left;
+}
+
+.family-side-label {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-rich);
+  margin-bottom: 4px;
+}
+
+.family-card h3 {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-ivory);
+  line-height: 1.28;
+  margin-bottom: 6px;
+}
+
+.family-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.family-card li {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-cream);
+}
+
+.hospitality-note {
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: var(--coffee-latte);
+  max-width: 35ch;
+}
+
+.theme-swatches {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+}
+
+@media (max-width: 440px) {
+  .theme-swatches {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+
+.swatch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 175, 98, 0.22);
+  background: rgba(18, 9, 6, 0.65);
+  font-size: 9px;
+  white-space: nowrap;
+  color: var(--text-cream);
+}
+
+.swatch-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   CARDS 2-5: HINDU EVENT CARDS
+   ========================================================================== */
+.event-arch {
+  border-radius: 28px;
+}
+
+.event-arch .mahal-filigree-border {
+  border-radius: 22px;
+}
+
+.event-inner {
+  padding: 12px 14px 18px;
+  gap: 10px;
+}
+
+.event-art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.2;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(223, 175, 98, 0.34);
+  flex-shrink: 0;
+}
+
+.event-art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.event-art-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18, 9, 6, 0.72) 0%, rgba(18, 9, 6, 0.08) 55%, rgba(18, 9, 6, 0.35) 100%);
+}
+
+.event-order-pill {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 220, 159, 0.5);
+  background: rgba(20, 10, 7, 0.8);
+  color: var(--gold-bright);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.event-details-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.event-script-title {
+  font-family: var(--font-script);
+  font-size: clamp(2.25rem, 8.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--gold-bright);
+}
+
+.event-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--coffee-latte);
+}
+
+.event-meta-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(223, 175, 98, 0.22);
+  background: rgba(18, 9, 6, 0.56);
+  text-align: left;
+  text-decoration: none;
+}
+
+.meta-row-clickable {
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.meta-row-clickable:hover {
+  border-color: var(--gold-bright);
+  background: rgba(56, 32, 21, 0.72);
+}
+
+.meta-icon {
+  font-size: 13px;
+  color: var(--gold-rich);
+  margin-top: 2px;
+}
+
+.meta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.meta-copy small {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-rich);
+}
+
+.meta-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-ivory);
+}
+
+.meta-copy span {
+  font-size: 11.5px;
+  color: var(--text-cream);
+  line-height: 1.35;
+}
+
+.event-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.card-inline-next {
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   CARD 6: GRAND FINALE — ROMANTIC DARKNESS WITH WARM LIGHTING COUPLE PORTRAIT
+   ========================================================================== */
+.card-finale {
+  background: var(--bg-void);
+}
+
+.finale-photo-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.finale-couple-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  animation: gentleCoupleBreathe 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes gentleCoupleBreathe {
+  from { transform: scale(1); }
+  to { transform: scale(1.055); }
+}
+
+.finale-warm-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(14, 7, 5, 0.82) 0%,
+      rgba(14, 7, 5, 0.12) 24%,
+      rgba(14, 7, 5, 0.08) 54%,
+      rgba(16, 8, 5, 0.82) 76%,
+      rgba(12, 6, 4, 0.97) 100%
+    ),
+    radial-gradient(circle at 50% 45%, rgba(255, 196, 110, 0.08), transparent 65%);
+}
+
+.finale-content-overlay {
+  position: relative;
+  z-index: 6;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 16px 76px;
+  text-align: center;
+}
+
+.finale-top-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.finale-crest-seal {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+}
+
+.finale-seal-svg {
+  width: 100%;
+  height: 100%;
+  animation: slowRotate 24s linear infinite;
+}
+
+.finale-monogram {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.finale-monogram small {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--coffee-latte);
+}
+
+.finale-bottom-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 12px 10px;
+  border-radius: 18px;
+  border: 1px solid rgba(223, 175, 98, 0.28);
+  background: rgba(16, 8, 5, 0.84);
+}
+
+.finale-heading {
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 7vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.02;
+  color: var(--gold-bright);
+}
+
+.finale-hindi-blessing {
+  font-family: var(--font-devanagari);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--coffee-latte);
+}
+
+.finale-note {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-cream);
+  max-width: 35ch;
+}
+
+.finale-signature {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--gold-bright);
+}
+
+.finale-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.finale-secondary-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.finale-toast {
+  min-height: 18px;
+  font-size: 11px;
+  color: var(--gold-bright);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.finale-toast.visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   GOLD FOIL STAGGERED REVEAL (CARDS 1–6)
+   ========================================================================== */
+.foil-ready {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.foil-ready.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   PROGRESS RAIL & FLOATING BOTTOM DOCK
+   ========================================================================== */
+.progress-rail {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: opacity 0.35s ease;
+}
+
+.progress-rail.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 220, 159, 0.55);
+  background: rgba(23, 13, 9, 0.72);
+  cursor: pointer;
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.rail-dot.active {
+  transform: scaleY(2.2);
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.floating-dock {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 32;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 175, 98, 0.38);
+  background: rgba(18, 9, 6, 0.94);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.72);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  contain: layout style;
+}
+
+.floating-dock.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.music-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.eq-bars i {
+  width: 2.5px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--gold-rich);
+  transform-origin: bottom center;
+  transform: scaleY(0.32);
+  transition: transform 0.2s ease;
+}
+
+.music-pill.is-playing .eq-bars i:nth-child(1) { animation: eqBounce 0.75s ease-in-out infinite; }
+.music-pill.is-playing .eq-bars i:nth-child(2) { animation: eqBounce 0.6s ease-in-out infinite 0.15s; }
+.music-pill.is-playing .eq-bars i:nth-child(3) { animation: eqBounce 0.85s ease-in-out infinite 0.3s; }
+.music-pill.is-playing .eq-bars i:nth-child(4) { animation: eqBounce 0.68s ease-in-out infinite 0.1s; }
+
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.music-icon {
+  color: var(--gold-bright);
+  font-size: 13px;
+}
+
+.music-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.music-text strong {
+  font-size: 11px;
+  color: var(--gold-bright);
+  line-height: 1.1;
+}
+
+.music-text small {
+  font-size: 9.5px;
+  color: var(--coffee-latte);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 135px;
+}
+
+.dock-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dock-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 175, 98, 0.35);
+  background: rgba(44, 25, 17, 0.8);
+  color: var(--gold-bright);
+  cursor: pointer;
+}
+
+.dock-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.card-counter {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  color: var(--text-cream);
+  min-width: 42px;
+  text-align: center;
+}
+
+/* Minimal breathable Families card */
+.families-minimal-inner {
+  justify-content: center;
+  padding: 28px 24px 24px;
+  gap: 14px;
+}
+
+.families-minimal-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.family-minimal-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(223, 175, 98, 0.22);
+  background: rgba(18, 9, 6, 0.45);
+}
+
+.family-minimal-item h3 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-ivory);
+  line-height: 1.3;
+  max-width: 24ch;
+}
+
+/* Minimal airy Event cards */
+.event-minimal-inner {
+  justify-content: center;
+  padding: 16px 16px 18px;
+  gap: 14px;
+}
+
+.event-minimal-inner .event-art-frame {
+  aspect-ratio: 16 / 10;
+}
+
+.event-minimal-inner .event-details-body {
+  gap: 11px;
+}
+
+.event-attire-note {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--coffee-latte);
+}
+
+.card-families .card-scroll-inner {
+  padding: 28px 24px 24px;
+  gap: 14px;
+}
+
+.card-families .coffee-divider {
+  margin: 4px 0;
+}
+
+/* Prevent clipping on shorter laptop viewports */
+@media (max-height: 760px) {
+  .card-families,
+  .card-event {
+    padding: 10px 12px 72px;
+  }
+  .families-minimal-inner,
+  .card-families .card-scroll-inner {
+    padding: 18px 18px 14px;
+    gap: 10px;
+  }
+  .family-minimal-item {
+    padding: 10px 12px;
+  }
+  .family-minimal-item h3 {
+    font-size: 15px;
+  }
+  .sacred-kalash-crest svg {
+    width: 50px;
+    height: 26px;
+  }
+  .card-families .sanskrit-verse {
+    font-size: 15px;
+  }
+  .card-families .verse-translation {
+    font-size: 13.5px;
+  }
+  .card-families .invite-couple-highlight {
+    font-size: 17px;
+  }
+  .event-minimal-inner {
+    padding: 12px 12px 14px;
+    gap: 10px;
+  }
+  .event-minimal-inner .event-art-frame {
+    aspect-ratio: 16 / 8.5;
+  }
+  .event-minimal-inner .event-details-body {
+    gap: 8px;
+  }
+  .event-script-title {
+    font-size: 2rem;
+  }
+  .meta-row {
+    padding: 7px 10px;
+  }
+}
+
+.dock-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 220, 159, 0.55);
+  background: linear-gradient(135deg, #f3cf87, #bd8238);
+  color: #1a0d07;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
